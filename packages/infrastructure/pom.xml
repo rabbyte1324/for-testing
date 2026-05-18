@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>com.training.intern.minijobmatch.packages</groupId>
+    <artifactId>minijobmatch-data-api-packages</artifactId>
+    <version>4.0.0</version>
+  </parent>
+
+  <groupId>com.training.intern.minijobmatch.packages.infrastructure</groupId>
+  <artifactId>minijobmatch-data-api-packages-infrastructure</artifactId>
+  <description>infrastructure</description>
+
+  <dependencies>
+    <dependency>
+      <groupId>com.training.intern.minijobmatch.packages.domain</groupId>
+      <artifactId>minijobmatch-data-api-packages-domain</artifactId>
+      <version>4.0.0</version>
+      <scope>compile</scope>
+    </dependency>
+  </dependencies>
+
+  <profiles>
+    <profile>
+      <id>generate-jooq</id>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.jooq</groupId>
+            <artifactId>jooq-codegen-maven</artifactId>
+            <executions>
+              <!-- DATABASE: mini_jobmatch -->
+              <execution>
+                <id>generate-jooq-db-class-mini-jobmatch</id>
+                <goals>
+                  <goal>generate</goal>
+                </goals>
+                <configuration>
+                  <jdbc>
+                    <driver>com.mysql.cj.jdbc.Driver</driver>
+                    <url>${env.MINIJOBMATCH_DATABASE_URL_WRITER}</url>
+                    <user>${env.MINIJOBMATCH_DATABASE_USER_WRITER}</user>
+                    <password>${env.MINIJOBMATCH_DATABASE_PASS_WRITER}</password>
+                  </jdbc>
+                  <generator>
+                    <name>org.jooq.codegen.DefaultGenerator</name>
+                    <database>
+                      <name>org.jooq.meta.mysql.MySQLDatabase</name>
+                      <inputSchema>${env.MINIJOBMATCH_DATABASE_NAME}</inputSchema>
+                      <includes>.*</includes>
+                      <excludes>(?i)(changelog|.*_copy|.*_audit)</excludes>
+                    </database>
+                    <generate>
+                      <tables>true</tables>
+                      <pojos>true</pojos>
+                      <records>true</records>
+                      <daos>false</daos>
+                    </generate>
+                    <target>
+                      <packageName>com.training.intern.minijobmatch.infrastructure.repository.database.jooq.minijobmatch</packageName>
+                      <directory>${project.basedir}/src/main/java</directory>
+                    </target>
+                  </generator>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+          <plugin>
+            <groupId>net.revelc.code.formatter</groupId>
+            <artifactId>formatter-maven-plugin</artifactId>
+            <version>2.26.0</version>
+            <configuration>
+              <encoding>UTF-8</encoding>
+              <lineEnding>LF</lineEnding>
+              <configFile>${project.basedir}/eclipse-java-google-style.xml</configFile>
+            </configuration>
+            <executions>
+              <execution>
+                <id>auto-format-jooq-classes</id>
+                <phase>generate-sources</phase>
+                <goals>
+                  <goal>format</goal>
+                </goals>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
+
+  <build>
+    <finalName>minijobmatch-data-api-packages-infrastructure</finalName>
+    <plugins>
+      <plugin>
+        <groupId>org.jetbrains.kotlin</groupId>
+        <artifactId>kotlin-maven-plugin</artifactId>
+      </plugin>
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>build-helper-maven-plugin</artifactId>
+      </plugin>
+      <plugin>
+        <groupId>com.github.spotbugs</groupId>
+        <artifactId>spotbugs-maven-plugin</artifactId>
+      </plugin>
+    </plugins>
+  </build>
+</project>

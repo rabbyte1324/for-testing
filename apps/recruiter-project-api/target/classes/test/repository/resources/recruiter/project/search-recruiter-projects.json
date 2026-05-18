@@ -1,0 +1,41 @@
+{
+    "total": 3,
+    "items": [
+        {
+            "projectId": "7322061c-a490-4436-bc42-2240237fb7e1",
+            "recruiterId": "fe7e4ce1-6c90-4ebe-96e7-e8f105e6e9b6",
+            "projectBase": {
+                "title": "Project Mitchel70",
+                "description": "Description sit reprehenderit temporibus",
+                "requirement": "Requirement: nobis est sit",
+                "status": 1
+            },
+            "createdAt": "2025-08-08T10:02:17+07:00",
+            "updatedAt": "2025-08-08T10:02:17+07:00"
+        },
+        {
+            "projectId": "992a85e0-3f1c-4cfb-b4a2-60087b6176d2",
+            "recruiterId": "fe7e4ce1-6c90-4ebe-96e7-e8f105e6e9b6",
+            "projectBase": {
+                "title": "Project Kip_Boyer16",
+                "description": "Description occaecati id doloremque",
+                "requirement": "Requirement: dolore sit aut",
+                "status": 1
+            },
+            "createdAt": "2025-08-08T10:02:20+07:00",
+            "updatedAt": "2025-08-08T10:02:20+07:00"
+        },
+        {
+            "projectId": "b227546e-2b35-411e-9166-d7bafa423730",
+            "recruiterId": "fe7e4ce1-6c90-4ebe-96e7-e8f105e6e9b6",
+            "projectBase": {
+                "title": "Project Marty_Kiehn",
+                "description": "Description nemo dignissimos eos",
+                "requirement": "Requirement: dignissimos deleniti amet",
+                "status": 1
+            },
+            "createdAt": "2025-08-08T10:02:19+07:00",
+            "updatedAt": "2025-08-08T10:02:19+07:00"
+        }
+    ]
+}

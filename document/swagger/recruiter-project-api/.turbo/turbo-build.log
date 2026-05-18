@@ -1,0 +1,12 @@
+
+
+> recruiter-project-api@0.1.0 build /Users/tuantran/WorkSpace/SpringBoot/PlanB/TrainingBE/cm-training-backend-api-intern/document/swagger/recruiter-project-api
+> tsp compile ./main.tsp --output-dir=./tsp-output
+
+TypeSpec compiler v1.2.1
+
+[1G[2K[1G[2K[33m⠙[39m Compiling...[1G[2K[1G[2K[33m⠹[39m Compiling...[1G[2K[32m✔[39m Compiling
+[1G[2K[32m✔[39m @typespec/openapi3 [32m29ms[39m [2mtsp-output/@typespec/openapi3/[22m
+
+Compilation completed successfully.
+

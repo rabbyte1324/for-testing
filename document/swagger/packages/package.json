@@ -1,0 +1,6 @@
+{
+  "name": "@swagger/packages",
+  "version": "0.1.0",
+  "type": "module",
+  "tspMain": "./main.tsp"
+}

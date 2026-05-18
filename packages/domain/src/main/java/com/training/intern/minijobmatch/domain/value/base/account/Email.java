@@ -1,0 +1,17 @@
+package com.training.intern.minijobmatch.domain.value.base.account;
+
+import com.fasterxml.jackson.annotation.JsonValue;
+
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+public class Email {
+  @JsonValue
+  private String value;
+}

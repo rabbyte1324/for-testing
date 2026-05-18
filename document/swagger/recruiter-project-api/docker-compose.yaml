@@ -1,0 +1,23 @@
+services:
+  recruiter-project-api-swagger-ui:
+    image: swaggerapi/swagger-ui:v5.21.0
+    container_name: recruiter-project-api-swagger-ui
+    ports:
+      - "20002:8080"
+    volumes:
+      - ./tsp-output/@typespec/openapi3/openapi.yaml:/usr/share/nginx/html/openapi.yaml
+    environment:
+      API_URL: ./openapi.yaml
+    networks:
+      - default
+
+  recruiter-project-api-mock-server:
+    image: stoplight/prism:latest
+    container_name: recruiter-project-api-mock-server
+    ports:
+      - "21002:4010"
+    volumes:
+      - ./tsp-output/@typespec/openapi3/openapi.yaml:/tmp/openapi.yaml
+    command: mock -h 0.0.0.0 /tmp/openapi.yaml
+    networks:
+      - default

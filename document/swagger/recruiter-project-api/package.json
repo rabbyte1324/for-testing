@@ -1,0 +1,27 @@
+{
+  "name": "recruiter-project-api",
+  "description": "Mini JobMatch!/Recruiter Project API using TypeSpec",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "format": "tsp format '**/*.tsp'",
+    "build": "tsp compile ./main.tsp --output-dir=./tsp-output",
+    "watch": "tsp compile ./main.tsp --watch --output-dir=./tsp-output"
+  },
+  "private": true,
+  "dependencies": {
+    "@swagger/packages": "workspace:*"
+  },
+  "devDependencies": {
+    "@typespec/compiler": "^1.2.1",
+    "@typespec/http": "^1.2.1",
+    "@typespec/openapi": "^1.2.1",
+    "@typespec/openapi3": "^1.2.1",
+    "@typespec/rest": "^0.72.1"
+  },
+  "volta": {
+    "node": "22.14.0",
+    "npm": "11.2.0",
+    "pnpm": "10.13.1"
+  }
+}

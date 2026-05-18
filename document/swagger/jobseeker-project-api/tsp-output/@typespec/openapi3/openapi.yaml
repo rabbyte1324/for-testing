@@ -1,0 +1,618 @@
+openapi: 3.0.0
+info:
+  title: Mini JobMatch! / Jobseeker Project API
+  version: 0.0.0
+tags:
+  - name: JobseekerProject
+  - name: JobseekerProjects
+  - name: JobseekerProjectApplication
+  - name: JobseekerProjectApplications
+paths:
+  /v4/jobseeker/project/JobseekerProject:
+    get:
+      operationId: JobseekerProject_find
+      summary: FIND | Find Jobseeker Project
+      parameters:
+        - $ref: '#/components/parameters/HeaderModel.CommonHeaders.xTrackingId'
+        - $ref: '#/components/parameters/HeaderModel.CommonHeaders.xUserType'
+        - name: x-user-id
+          in: header
+          required: true
+          description: X-User-Id
+          schema:
+            $ref: '#/components/schemas/uuidv4'
+        - name: projectId
+          in: query
+          required: true
+          description: Project ID
+          schema:
+            $ref: '#/components/schemas/BaseType.ProjectId'
+          explode: false
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Entity.JobseekerProject'
+        '400':
+          description: The server could not understand the request due to invalid syntax.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorModel.BadRequestErrorInfo'
+        '401':
+          description: Access is unauthorized.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorModel.AuthenticationErrorInfo'
+        '403':
+          description: Access is forbidden.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorModel.ForbiddenErrorInfo'
+        '404':
+          description: The server cannot find the requested resource.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorModel.NotFoundErrorInfo'
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorModel.ServerErrorInfo'
+      tags:
+        - JobseekerProject
+  /v4/jobseeker/project/JobseekerProjectApplication:
+    post:
+      operationId: JobseekerProjectApplication_create
+      summary: CREATE | Create Jobseeker Project Application
+      parameters:
+        - $ref: '#/components/parameters/HeaderModel.CommonHeaders.xTrackingId'
+        - $ref: '#/components/parameters/HeaderModel.CommonHeaders.xUserType'
+        - name: x-user-id
+          in: header
+          required: true
+          description: X-User-Id
+          schema:
+            $ref: '#/components/schemas/uuidv4'
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Entity.JobseekerProjectApplication'
+        '400':
+          description: The server could not understand the request due to invalid syntax.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorModel.BadRequestErrorInfo'
+        '401':
+          description: Access is unauthorized.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorModel.AuthenticationErrorInfo'
+        '403':
+          description: Access is forbidden.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorModel.ForbiddenErrorInfo'
+        '404':
+          description: The server cannot find the requested resource.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorModel.NotFoundErrorInfo'
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorModel.ServerErrorInfo'
+      tags:
+        - JobseekerProjectApplication
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateJobseekerProjectApplicationRequest'
+  /v4/jobseeker/project/JobseekerProjectApplications:
+    get:
+      operationId: JobseekerProjectApplications_search
+      summary: SEARCH | Search Jobseeker Project Applications
+      parameters:
+        - $ref: '#/components/parameters/HeaderModel.CommonHeaders.xTrackingId'
+        - $ref: '#/components/parameters/HeaderModel.CommonHeaders.xUserType'
+        - name: x-user-id
+          in: header
+          required: true
+          description: X-User-Id
+          schema:
+            $ref: '#/components/schemas/uuidv4'
+        - $ref: '#/components/parameters/QueryModel.ProjectIds'
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Aggregation.JobseekerProjectApplications'
+        '400':
+          description: The server could not understand the request due to invalid syntax.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorModel.BadRequestErrorInfo'
+        '401':
+          description: Access is unauthorized.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorModel.AuthenticationErrorInfo'
+        '403':
+          description: Access is forbidden.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorModel.ForbiddenErrorInfo'
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorModel.ServerErrorInfo'
+      tags:
+        - JobseekerProjectApplications
+  /v4/jobseeker/project/JobseekerProjects:
+    get:
+      operationId: JobseekerProjects_search
+      summary: SEARCH | Search Jobseeker Projects
+      parameters:
+        - $ref: '#/components/parameters/HeaderModel.CommonHeaders.xTrackingId'
+        - $ref: '#/components/parameters/HeaderModel.CommonHeaders.xUserType'
+        - name: x-user-id
+          in: header
+          required: true
+          description: X-User-Id
+          schema:
+            $ref: '#/components/schemas/uuidv4'
+        - name: projectIds
+          in: query
+          required: false
+          description: Project IDs
+          schema:
+            type: array
+            items:
+              $ref: '#/components/schemas/BaseType.ProjectId'
+          explode: false
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Aggregation.JobseekerProjects'
+        '400':
+          description: The server could not understand the request due to invalid syntax.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorModel.BadRequestErrorInfo'
+        '401':
+          description: Access is unauthorized.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorModel.AuthenticationErrorInfo'
+        '403':
+          description: Access is forbidden.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorModel.ForbiddenErrorInfo'
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorModel.ServerErrorInfo'
+      tags:
+        - JobseekerProjects
+components:
+  parameters:
+    HeaderModel.CommonHeaders.xTrackingId:
+      name: x-tracking-id
+      in: header
+      required: true
+      description: X-Tracking-Id
+      schema:
+        $ref: '#/components/schemas/uuidv4'
+    HeaderModel.CommonHeaders.xUserType:
+      name: x-user-type
+      in: header
+      required: true
+      description: X-User-Type 2:Jobseeker
+      schema:
+        $ref: '#/components/schemas/Enums.UserType'
+    QueryModel.ProjectIds:
+      name: projectIds
+      in: query
+      required: false
+      description: Project IDs
+      schema:
+        type: array
+        items:
+          $ref: '#/components/schemas/BaseType.ProjectId'
+      explode: false
+  schemas:
+    Aggregation.JobseekerProjectApplications:
+      type: object
+      required:
+        - total
+        - items
+      properties:
+        total:
+          type: integer
+          format: int32
+          description: Number of items
+          example: 1
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Entity.JobseekerProjectApplication'
+          description: Items
+      description: BaseAggregation
+    Aggregation.JobseekerProjects:
+      type: object
+      required:
+        - total
+        - items
+      properties:
+        total:
+          type: integer
+          format: int32
+          description: Number of items
+          example: 1
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Entity.JobseekerProject'
+          description: Items
+      description: BaseAggregation
+    BaseType.CreatedAt:
+      type: string
+      format: date-time
+      description: Created at
+      example: '2023-10-01T12:00:00+09:00'
+    BaseType.JobseekerId:
+      type: string
+      format: uuid
+      description: Jobseeker id
+      example: 550e8400-e29b-41d4-a716-446655440000
+    BaseType.ProjectApplicationId:
+      type: string
+      format: uuid
+      description: Project application id
+      example: 550e8400-e29b-41d4-a716-446655440000
+    BaseType.ProjectId:
+      type: string
+      format: uuid
+      description: Project id
+      example: 550e8400-e29b-41d4-a716-446655440000
+    BaseType.RecruiterId:
+      type: string
+      format: uuid
+      description: Recruiter id
+      example: 550e8400-e29b-41d4-a716-446655440000
+    BaseType.UpdatedAt:
+      type: string
+      format: date-time
+      description: Updated at
+      example: '2023-10-01T12:00:00+09:00'
+    CreateJobseekerProjectApplicationRequest:
+      type: object
+      required:
+        - projectId
+        - message
+      properties:
+        projectId:
+          allOf:
+            - $ref: '#/components/schemas/BaseType.ProjectId'
+          description: Project ID
+        message:
+          allOf:
+            - $ref: '#/components/schemas/messageText'
+          description: Message
+    Entity.BaseEntity:
+      type: object
+      required:
+        - createdAt
+        - updatedAt
+      properties:
+        createdAt:
+          allOf:
+            - $ref: '#/components/schemas/BaseType.CreatedAt'
+          description: Created at
+        updatedAt:
+          allOf:
+            - $ref: '#/components/schemas/BaseType.UpdatedAt'
+          description: Updated at
+      description: BaseEntity
+    Entity.JobseekerProject:
+      type: object
+      required:
+        - projectId
+        - jobseekerId
+        - recruiterId
+        - title
+        - description
+        - requirement
+        - status
+      properties:
+        projectId:
+          allOf:
+            - $ref: '#/components/schemas/BaseType.ProjectId'
+          description: Project ID
+        jobseekerId:
+          allOf:
+            - $ref: '#/components/schemas/BaseType.JobseekerId'
+          description: Jobseeker ID
+        recruiterId:
+          allOf:
+            - $ref: '#/components/schemas/BaseType.RecruiterId'
+          description: Recruiter ID
+        title:
+          allOf:
+            - $ref: '#/components/schemas/titleText'
+          description: Title
+        description:
+          allOf:
+            - $ref: '#/components/schemas/descriptionText'
+          description: Description
+        requirement:
+          allOf:
+            - $ref: '#/components/schemas/requirementText'
+          description: Requirement
+        status:
+          allOf:
+            - $ref: '#/components/schemas/Enums.ProjectStatus'
+          description: Status
+      allOf:
+        - $ref: '#/components/schemas/Entity.BaseEntity'
+      description: JobseekerProject
+    Entity.JobseekerProjectApplication:
+      type: object
+      required:
+        - projectApplicationId
+        - projectId
+        - jobseekerId
+        - message
+        - status
+      properties:
+        projectApplicationId:
+          allOf:
+            - $ref: '#/components/schemas/BaseType.ProjectApplicationId'
+          description: Project Application ID
+        projectId:
+          allOf:
+            - $ref: '#/components/schemas/BaseType.ProjectId'
+          description: Project ID
+        jobseekerId:
+          allOf:
+            - $ref: '#/components/schemas/BaseType.JobseekerId'
+          description: Jobseeker ID
+        message:
+          allOf:
+            - $ref: '#/components/schemas/messageText'
+          description: Message
+        status:
+          allOf:
+            - $ref: '#/components/schemas/Enums.ProjectApplicationStatus'
+          description: Status
+      allOf:
+        - $ref: '#/components/schemas/Entity.BaseEntity'
+      description: JobseekerProjectApplication
+    Enums.ProjectApplicationStatus:
+      type: number
+      enum:
+        - 1
+        - 2
+        - 3
+      description: Project application status
+    Enums.ProjectStatus:
+      type: number
+      enum:
+        - 1
+        - 2
+        - 3
+      description: Project status
+    Enums.UserType:
+      type: number
+      enum:
+        - 1
+        - 2
+      description: User Type 1:Recruiter, 2:Jobseeker
+    ErrorModel.AuthenticationErrorInfo:
+      type: object
+      required:
+        - code
+        - userMessage
+      properties:
+        code:
+          type: string
+          enum:
+            - '401'
+        userMessage:
+          type: string
+          enum:
+            - Unauthorized access
+        devMessage:
+          type: string
+          enum:
+            - 100:AuthenticationException
+        devInfo:
+          type: string
+          enum:
+            - https://example.com/
+      allOf:
+        - $ref: '#/components/schemas/ErrorModel.IErrorInfo'
+      description: AuthenticationError
+    ErrorModel.BadRequestErrorInfo:
+      type: object
+      required:
+        - code
+        - userMessage
+      properties:
+        code:
+          type: string
+          enum:
+            - '400'
+        userMessage:
+          type: string
+          enum:
+            - Invalid value was sent
+        devMessage:
+          type: string
+          enum:
+            - 100:BadRequestException
+        devInfo:
+          type: string
+          enum:
+            - https://example.com/
+      allOf:
+        - $ref: '#/components/schemas/ErrorModel.IErrorInfo'
+      description: BadRequestError
+    ErrorModel.ForbiddenErrorInfo:
+      type: object
+      required:
+        - code
+        - userMessage
+      properties:
+        code:
+          type: string
+          enum:
+            - '403'
+        userMessage:
+          type: string
+          enum:
+            - Access is forbidden
+        devMessage:
+          type: string
+          enum:
+            - 100:ForbiddenException
+        devInfo:
+          type: string
+          enum:
+            - https://example.com/
+      allOf:
+        - $ref: '#/components/schemas/ErrorModel.IErrorInfo'
+      description: ForbiddenError
+    ErrorModel.IErrorInfo:
+      type: object
+      required:
+        - code
+        - userMessage
+      properties:
+        code:
+          type: string
+        userMessage:
+          type: string
+        devMessage:
+          type: string
+        devInfo:
+          type: string
+      description: Basic interface for error information
+    ErrorModel.NotFoundErrorInfo:
+      type: object
+      required:
+        - code
+        - userMessage
+      properties:
+        code:
+          type: string
+          enum:
+            - '404'
+        userMessage:
+          type: string
+          enum:
+            - Resource not found
+            - The specified data does not exist
+        devMessage:
+          type: string
+          enum:
+            - 100:NotFoundException
+        devInfo:
+          type: string
+          enum:
+            - https://example.com/
+      allOf:
+        - $ref: '#/components/schemas/ErrorModel.IErrorInfo'
+      description: NotFoundError
+    ErrorModel.ServerErrorInfo:
+      type: object
+      required:
+        - code
+        - userMessage
+      properties:
+        code:
+          type: string
+          enum:
+            - '500'
+        userMessage:
+          type: string
+          enum:
+            - A problem has occurred
+        devMessage:
+          type: string
+          enum:
+            - 100:Exception
+        devInfo:
+          type: string
+          enum:
+            - https://example.com/
+      allOf:
+        - $ref: '#/components/schemas/ErrorModel.IErrorInfo'
+      description: InternalServerError
+    descriptionText:
+      type: string
+      description: description text
+      example: This product is the first baby stroller in Japan equipped with artificial intelligence. In addition to design and safety, it utilizes a patented Infant Condition Monitoring Function. It gathers information on the baby’s body temperature, heart rate, and movements, and features an alert system that detects signs of excitement.
+    messageText:
+      type: string
+      description: message text
+      example: I have 500,000 followers and generate $100,000 in monthly sales. I believe I would be a strong fit for your project
+    requirementText:
+      type: string
+      description: requirement text
+      example: Please be sure to include the product packaging (including the logo). If possible, include scenes of the product actually being used. Faces must be clearly shown.
+    titleText:
+      type: string
+      description: title text
+      example: 'Free Giveaway: AI-Powered Baby Stroller!'
+    uuidv4:
+      type: string
+      format: uuid
+      description: UUID v4
+      example: f47ac10b-58cc-4372-a567-0e02b2c3d479
+servers:
+  - url: http://localhost:21003
+    description: Mock Server
+    variables: {}
+  - url: http://localhost:21003
+    description: Mock Server
+    variables: {}
+  - url: http://localhost:21003
+    description: Mock Server
+    variables: {}
+  - url: http://localhost:21003
+    description: Mock Server
+    variables: {}

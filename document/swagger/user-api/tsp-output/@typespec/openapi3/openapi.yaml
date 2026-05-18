@@ -1,0 +1,477 @@
+openapi: 3.0.0
+info:
+  title: Mini JobMatch! / User API
+  version: 0.0.0
+tags:
+  - name: Recruiter
+  - name: Jobseeker
+paths:
+  /v4/user/Jobseeker:
+    get:
+      operationId: Jobseeker_find
+      summary: FIND | Find jobseeker information
+      parameters:
+        - $ref: '#/components/parameters/HeaderModel.CommonHeaders.xTrackingId'
+        - $ref: '#/components/parameters/HeaderModel.CommonHeaders.xUserType'
+        - $ref: '#/components/parameters/HeaderModel.CommonHeaders.xUserId'
+        - $ref: '#/components/parameters/QueryModel.JobseekerId'
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Entity.Jobseeker'
+        '400':
+          description: The server could not understand the request due to invalid syntax.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorModel.BadRequestErrorInfo'
+        '401':
+          description: Access is unauthorized.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorModel.AuthenticationErrorInfo'
+        '403':
+          description: Access is forbidden.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorModel.ForbiddenErrorInfo'
+        '404':
+          description: The server cannot find the requested resource.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorModel.NotFoundErrorInfo'
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorModel.ServerErrorInfo'
+      tags:
+        - Jobseeker
+  /v4/user/Recruiter:
+    get:
+      operationId: Recruiter_find
+      summary: FIND | Find recruiter information
+      parameters:
+        - $ref: '#/components/parameters/HeaderModel.CommonHeaders.xTrackingId'
+        - $ref: '#/components/parameters/HeaderModel.CommonHeaders.xUserType'
+        - $ref: '#/components/parameters/HeaderModel.CommonHeaders.xUserId'
+        - $ref: '#/components/parameters/QueryModel.RecruiterId'
+      responses:
+        '200':
+          description: The request has succeeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Entity.Recruiter'
+        '400':
+          description: The server could not understand the request due to invalid syntax.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorModel.BadRequestErrorInfo'
+        '401':
+          description: Access is unauthorized.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorModel.AuthenticationErrorInfo'
+        '403':
+          description: Access is forbidden.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorModel.ForbiddenErrorInfo'
+        '404':
+          description: The server cannot find the requested resource.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorModel.NotFoundErrorInfo'
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorModel.ServerErrorInfo'
+      tags:
+        - Recruiter
+components:
+  parameters:
+    HeaderModel.CommonHeaders.xTrackingId:
+      name: x-tracking-id
+      in: header
+      required: true
+      description: X-Tracking-Id
+      schema:
+        $ref: '#/components/schemas/uuidv4'
+    HeaderModel.CommonHeaders.xUserId:
+      name: x-user-id
+      in: header
+      required: true
+      description: X-User-Id
+      schema:
+        $ref: '#/components/schemas/uuidv4'
+    HeaderModel.CommonHeaders.xUserType:
+      name: x-user-type
+      in: header
+      required: true
+      description: X-User-Type 1:Recruiter, 2:Jobseeker
+      schema:
+        $ref: '#/components/schemas/Enums.UserType'
+    QueryModel.JobseekerId:
+      name: jobseekerId
+      in: query
+      required: true
+      description: Jobseeker ID
+      schema:
+        $ref: '#/components/schemas/BaseType.JobseekerId'
+      explode: false
+    QueryModel.RecruiterId:
+      name: recruiterId
+      in: query
+      required: true
+      description: Recruiter ID
+      schema:
+        $ref: '#/components/schemas/BaseType.RecruiterId'
+      explode: false
+  schemas:
+    BaseType.CreatedAt:
+      type: string
+      format: date-time
+      description: Created at
+      example: '2023-10-01T12:00:00+09:00'
+    BaseType.JobseekerId:
+      type: string
+      format: uuid
+      description: Jobseeker id
+      example: 550e8400-e29b-41d4-a716-446655440000
+    BaseType.RecruiterId:
+      type: string
+      format: uuid
+      description: Recruiter id
+      example: 550e8400-e29b-41d4-a716-446655440000
+    BaseType.UpdatedAt:
+      type: string
+      format: date-time
+      description: Updated at
+      example: '2023-10-01T12:00:00+09:00'
+    Entity.BaseEntity:
+      type: object
+      required:
+        - createdAt
+        - updatedAt
+      properties:
+        createdAt:
+          allOf:
+            - $ref: '#/components/schemas/BaseType.CreatedAt'
+          description: Created at
+        updatedAt:
+          allOf:
+            - $ref: '#/components/schemas/BaseType.UpdatedAt'
+          description: Updated at
+      description: BaseEntity
+    Entity.Jobseeker:
+      type: object
+      required:
+        - jobseekerId
+        - email
+        - phone
+        - city
+        - street
+        - name
+        - gender
+        - birthday
+        - snsLink
+        - followerCount
+      properties:
+        jobseekerId:
+          allOf:
+            - $ref: '#/components/schemas/BaseType.JobseekerId'
+          description: Jobseeker ID
+        email:
+          allOf:
+            - $ref: '#/components/schemas/email'
+          description: Email address
+        phone:
+          allOf:
+            - $ref: '#/components/schemas/phoneNumber'
+          description: Phone number
+        city:
+          allOf:
+            - $ref: '#/components/schemas/cityNameText'
+          description: City
+        street:
+          allOf:
+            - $ref: '#/components/schemas/streetNameText'
+          description: Street
+        name:
+          allOf:
+            - $ref: '#/components/schemas/jobseekerNameText'
+          description: Jobseeker name
+        gender:
+          allOf:
+            - $ref: '#/components/schemas/Enums.UserGender'
+          description: Jobseeker gender
+        birthday:
+          allOf:
+            - $ref: '#/components/schemas/jstDate'
+          description: Birthday
+        snsLink:
+          allOf:
+            - $ref: '#/components/schemas/snsLink'
+          description: SNS link
+        followerCount:
+          allOf:
+            - $ref: '#/components/schemas/followerCount'
+          description: Follower count
+      allOf:
+        - $ref: '#/components/schemas/Entity.BaseEntity'
+      description: Jobseeker
+    Entity.Recruiter:
+      type: object
+      required:
+        - recruiterId
+        - email
+        - phone
+        - companyName
+        - representationName
+      properties:
+        recruiterId:
+          allOf:
+            - $ref: '#/components/schemas/BaseType.RecruiterId'
+          description: Recruiter ID
+        email:
+          allOf:
+            - $ref: '#/components/schemas/email'
+          description: Email address
+        phone:
+          allOf:
+            - $ref: '#/components/schemas/phoneNumber'
+          description: Phone number
+        companyName:
+          allOf:
+            - $ref: '#/components/schemas/companyNameText'
+          description: Company name
+        representationName:
+          allOf:
+            - $ref: '#/components/schemas/representationNameText'
+          description: Representation name
+      allOf:
+        - $ref: '#/components/schemas/Entity.BaseEntity'
+      description: Recruiter
+    Enums.UserGender:
+      type: number
+      enum:
+        - 1
+        - 2
+        - 3
+      description: User gender
+    Enums.UserType:
+      type: number
+      enum:
+        - 1
+        - 2
+      description: User Type 1:Recruiter, 2:Jobseeker
+    ErrorModel.AuthenticationErrorInfo:
+      type: object
+      required:
+        - code
+        - userMessage
+      properties:
+        code:
+          type: string
+          enum:
+            - '401'
+        userMessage:
+          type: string
+          enum:
+            - Unauthorized access
+        devMessage:
+          type: string
+          enum:
+            - 100:AuthenticationException
+        devInfo:
+          type: string
+          enum:
+            - https://example.com/
+      allOf:
+        - $ref: '#/components/schemas/ErrorModel.IErrorInfo'
+      description: AuthenticationError
+    ErrorModel.BadRequestErrorInfo:
+      type: object
+      required:
+        - code
+        - userMessage
+      properties:
+        code:
+          type: string
+          enum:
+            - '400'
+        userMessage:
+          type: string
+          enum:
+            - Invalid value was sent
+        devMessage:
+          type: string
+          enum:
+            - 100:BadRequestException
+        devInfo:
+          type: string
+          enum:
+            - https://example.com/
+      allOf:
+        - $ref: '#/components/schemas/ErrorModel.IErrorInfo'
+      description: BadRequestError
+    ErrorModel.ForbiddenErrorInfo:
+      type: object
+      required:
+        - code
+        - userMessage
+      properties:
+        code:
+          type: string
+          enum:
+            - '403'
+        userMessage:
+          type: string
+          enum:
+            - Access is forbidden
+        devMessage:
+          type: string
+          enum:
+            - 100:ForbiddenException
+        devInfo:
+          type: string
+          enum:
+            - https://example.com/
+      allOf:
+        - $ref: '#/components/schemas/ErrorModel.IErrorInfo'
+      description: ForbiddenError
+    ErrorModel.IErrorInfo:
+      type: object
+      required:
+        - code
+        - userMessage
+      properties:
+        code:
+          type: string
+        userMessage:
+          type: string
+        devMessage:
+          type: string
+        devInfo:
+          type: string
+      description: Basic interface for error information
+    ErrorModel.NotFoundErrorInfo:
+      type: object
+      required:
+        - code
+        - userMessage
+      properties:
+        code:
+          type: string
+          enum:
+            - '404'
+        userMessage:
+          type: string
+          enum:
+            - Resource not found
+            - The specified data does not exist
+        devMessage:
+          type: string
+          enum:
+            - 100:NotFoundException
+        devInfo:
+          type: string
+          enum:
+            - https://example.com/
+      allOf:
+        - $ref: '#/components/schemas/ErrorModel.IErrorInfo'
+      description: NotFoundError
+    ErrorModel.ServerErrorInfo:
+      type: object
+      required:
+        - code
+        - userMessage
+      properties:
+        code:
+          type: string
+          enum:
+            - '500'
+            - '501'
+            - '503'
+        userMessage:
+          type: string
+          enum:
+            - A problem has occurred
+        devMessage:
+          type: string
+          enum:
+            - 100:Exception
+        devInfo:
+          type: string
+          enum:
+            - https://example.com/
+      allOf:
+        - $ref: '#/components/schemas/ErrorModel.IErrorInfo'
+      description: InternalServerError
+    cityNameText:
+      type: string
+      description: City
+      example: Tokyo
+    companyNameText:
+      type: string
+      description: Company Name
+      example: Example Limited Company
+    email:
+      type: string
+      format: email
+      description: Email Address
+      example: user@example.com
+    followerCount:
+      type: integer
+      description: Follower Count
+      example: 1000
+    jobseekerNameText:
+      type: string
+      description: Jobseeker Name
+      example: John Smith
+    jstDate:
+      type: string
+      format: date
+      description: ISO 8601 format date in JST (UTC+09:00)
+      example: '2024-01-25'
+    phoneNumber:
+      type: string
+      pattern: ^\+?[0-9\-]+$
+      description: Phone Number
+      example: 090-1234-5678
+    representationNameText:
+      type: string
+      description: Representation Name
+      example: Yamada Taro
+    snsLink:
+      type: string
+      format: uri
+      description: SNS Link
+      example: https://twitter.com/example
+    streetNameText:
+      type: string
+      description: Street
+      example: Shibuya
+    uuidv4:
+      type: string
+      format: uuid
+      description: UUID v4
+      example: f47ac10b-58cc-4372-a567-0e02b2c3d479
+servers:
+  - url: http://localhost:21001
+    description: Mock Server
+    variables: {}

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile default="true" name="Default" enabled="true" />
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="minijobmatch-user-api" />
+        <module name="minijobmatch-data-api-packages-infrastructure" />
+        <module name="minijobmatch-data-api-packages-exception" />
+        <module name="minijobmatch-recruiter-project-api" />
+        <module name="minijobmatch-data-api-packages-domain" />
+        <module name="minijobmatch-jobseeker-project-api" />
+      </profile>
+    </annotationProcessing>
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="minijobmatch-data-api-packages-domain" options="-parameters" />
+      <module name="minijobmatch-data-api-packages-exception" options="-parameters" />
+      <module name="minijobmatch-data-api-packages-infrastructure" options="-parameters" />
+      <module name="minijobmatch-jobseeker-project-api" options="-parameters" />
+      <module name="minijobmatch-recruiter-project-api" options="-parameters" />
+      <module name="minijobmatch-user-api" options="-parameters" />
+    </option>
+  </component>
+</project>
