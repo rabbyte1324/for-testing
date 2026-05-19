@@ -2,6 +2,10 @@ package com.training.intern.minijobmatch.recruiter.project.api.adapter.v4.contro
 
 import java.util.List;
 
+import com.training.intern.minijobmatch.recruiter.project.api.adapter.v4.transfer.request.project.FindRecruiterProjectRequest;
+import com.training.intern.minijobmatch.recruiter.project.api.adapter.v4.transfer.response.project.FindRecruiterProjectResponse;
+import com.training.intern.minijobmatch.recruiter.project.api.application.input.project.FindRecruiterProjectInput;
+import com.training.intern.minijobmatch.recruiter.project.api.application.output.project.FindRecruiterProjectOutput;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
@@ -138,4 +142,27 @@ public class RecruiterProjectController {
     return ResponseEntity.ok().headers(this.responseHeader.getHeader()).body(responseBody);
   }
 
+  @GetMapping("RecruiterProject")
+  public ResponseEntity<?> findRecruiterProject(@Valid FindRecruiterProjectRequest parameter,
+                                                BindingResult bindingResult, HttpServletRequest request) throws Exception {
+    // [1] Verify binding result has errors
+    if (bindingResult.hasErrors()) {
+      throw new ErrorBuilder().status400(bindingResult).build();
+    }
+
+    // [2] Make input class from request
+    Tracking tracking = (Tracking) request.getAttribute(this.trackingRequestAttributeName);
+    RecruiterId recruiterId = new RecruiterId(request.getHeader(this.userIdHeaderName));
+    ProjectId projectId = parameter.getProjectId();
+
+    FindRecruiterProjectInput input = new FindRecruiterProjectInput(recruiterId, projectId, tracking);
+
+    // [3] Call use case bus to handle the input
+    FindRecruiterProjectOutput output = this.useCaseBus.handle(input);
+
+    // [4] Make response json string
+    String responseBody = this.mapper.writeValueAsString(new FindRecruiterProjectResponse(output.getItem()));
+    // [5] Return response entity with headers and body
+    return ResponseEntity.ok().headers(this.responseHeader.getHeader()).body(responseBody);
+  }
 }

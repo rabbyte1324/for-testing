@@ -4,6 +4,8 @@ import java.lang.reflect.Method;
 import java.util.HashMap;
 import java.util.Objects;
 
+import com.training.intern.minijobmatch.recruiter.project.api.application.input.project.FindRecruiterProjectInput;
+import com.training.intern.minijobmatch.recruiter.project.api.application.interactor.project.FindRecruiterProjectInteractor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.context.ApplicationContext;
@@ -38,6 +40,8 @@ public class UseCaseBus {
         SearchRecruiterProjectsInteractor.class);
     this.handlerTypes.put(UpdateRecruiterProjectInput.class,
         UpdateRecruiterProjectInteractor.class);
+    this.handlerTypes.put(FindRecruiterProjectInput.class,
+            FindRecruiterProjectInteractor.class);
   }
 
   private String getInputTrackingId(Input input) {
